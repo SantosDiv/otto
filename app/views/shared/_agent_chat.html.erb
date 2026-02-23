@@ -1,0 +1,21 @@
+<section class="fixed bottom-4 right-4 z-50" data-controller="chat-panel">
+  <button type="button" class="rounded bg-zinc-900 px-4 py-2 text-sm text-white shadow" data-action="chat-panel#toggle">
+    Abrir chat Otto
+  </button>
+
+  <div class="mt-2 hidden w-[22rem] rounded border border-zinc-200 bg-white p-3 shadow-lg" data-chat-panel-target="panel">
+    <div class="mb-2 flex items-center justify-between">
+      <h2 class="text-sm font-semibold text-zinc-900">Assistente Otto</h2>
+      <button type="button" class="text-xs text-zinc-600" data-action="chat-panel#close">Fechar</button>
+    </div>
+
+    <%= turbo_stream_from [current_psychologist, :agent_chat] %>
+
+    <div id="agent_messages" class="max-h-72 space-y-2 overflow-y-auto"></div>
+
+    <%= form_with url: agent_messages_path, method: :post, class: "mt-2 flex gap-2" do |form| %>
+      <%= form.text_field :prompt, placeholder: "Pergunte algo...", class: "w-full rounded border border-zinc-300 px-2 py-1.5 text-sm" %>
+      <%= form.submit "Enviar", class: "rounded bg-zinc-900 px-3 py-1.5 text-sm text-white" %>
+    <% end %>
+  </div>
+</section>

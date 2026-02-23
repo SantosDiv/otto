@@ -1,0 +1,12 @@
+one:
+  email: psy-one@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(Psychologist, 'password123') %>
+  google_calendar_connected: true
+  google_calendar_refresh_token: refresh-token-psy-one
+  google_calendar_access_token: access-token-psy-one
+  google_calendar_token_expires_at: <%= 1.hour.from_now %>
+  google_calendar_id: primary
+
+two:
+  email: psy-two@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(Psychologist, 'password123') %>

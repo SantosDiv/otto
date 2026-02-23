@@ -1,0 +1,35 @@
+<section class="mx-auto w-full max-w-5xl">
+  <div class="mb-6 flex items-center justify-between">
+    <h1 class="text-3xl font-bold tracking-tight text-zinc-900">Pacientes</h1>
+    <%= link_to "Novo paciente", new_patient_path, class: "rounded bg-zinc-900 px-4 py-2 text-white" %>
+  </div>
+
+  <% if @patients.any? %>
+    <div class="overflow-hidden rounded border border-zinc-200 bg-white">
+      <table class="min-w-full divide-y divide-zinc-200">
+        <thead class="bg-zinc-50">
+          <tr>
+            <th class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wide text-zinc-500">Nome</th>
+            <th class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wide text-zinc-500">Contato</th>
+            <th class="px-4 py-3 text-left text-xs font-medium uppercase tracking-wide text-zinc-500">Valor sessão</th>
+            <th class="px-4 py-3"></th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-zinc-100">
+          <% @patients.each do |patient| %>
+            <tr>
+              <td class="px-4 py-3 text-sm text-zinc-900"><%= patient.name %></td>
+              <td class="px-4 py-3 text-sm text-zinc-600"><%= [patient.email, patient.phone].compact.join(" • ") %></td>
+              <td class="px-4 py-3 text-sm text-zinc-700"><%= patient.session_price_cents.present? ? number_to_currency(patient.session_price_cents / 100.0) : "-" %></td>
+              <td class="px-4 py-3 text-right text-sm">
+                <%= link_to "Ver", patient_path(patient), class: "text-zinc-700 hover:text-zinc-900" %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <p class="rounded border border-zinc-200 bg-zinc-50 px-4 py-3 text-zinc-600">Nenhum paciente cadastrado ainda.</p>
+  <% end %>
+</section>

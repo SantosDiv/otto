@@ -1,0 +1,32 @@
+<section class="mx-auto w-full max-w-3xl">
+  <div class="mb-6 flex items-start justify-between">
+    <div>
+      <h1 class="text-3xl font-bold tracking-tight text-zinc-900"><%= @patient.name %></h1>
+      <p class="mt-2 text-zinc-600"><%= [@patient.email, @patient.phone].compact.join(" • ") %></p>
+    </div>
+    <div class="flex items-center gap-2">
+      <%= link_to "Editar", edit_patient_path(@patient), class: "rounded border border-zinc-300 px-3 py-2 text-zinc-700" %>
+      <%= button_to "Excluir", patient_path(@patient), method: :delete, class: "rounded bg-red-600 px-3 py-2 text-white", form: { data: { turbo_confirm: "Tem certeza que deseja excluir este paciente?" } } %>
+    </div>
+  </div>
+
+  <div class="space-y-3 rounded border border-zinc-200 bg-white p-5">
+    <p><span class="font-semibold text-zinc-800">Consentimento LGPD:</span> <%= @patient.consent_given? ? "Concedido" : "Não concedido" %></p>
+    <p><span class="font-semibold text-zinc-800">Data do consentimento:</span> <%= @patient.consent_given_at&.strftime("%d/%m/%Y %H:%M") || "Não informado" %></p>
+    <p><span class="font-semibold text-zinc-800">Dados anonimizados:</span> <%= @patient.data_erased_at.present? ? "Sim" : "Não" %></p>
+    <p><span class="font-semibold text-zinc-800">CPF:</span> <%= @patient.cpf.presence || "Não informado" %></p>
+    <p><span class="font-semibold text-zinc-800">Valor sessão:</span> <%= @patient.session_price_cents.present? ? number_to_currency(@patient.session_price_cents / 100.0) : "Não definido" %></p>
+    <p><span class="font-semibold text-zinc-800">Notas:</span></p>
+    <p class="whitespace-pre-wrap text-zinc-700"><%= @patient.notes.presence || "Sem notas" %></p>
+
+    <% if @patient.data_erased_at.blank? %>
+      <div class="pt-2">
+        <%= button_to "Anonimizar dados pessoais (LGPD)", erase_personal_data_patient_path(@patient), method: :patch, class: "rounded border border-red-300 px-3 py-2 text-red-700", form: { data: { turbo_confirm: "Confirma a anonimização dos dados pessoais deste paciente?" } } %>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="mt-6">
+    <%= link_to "Voltar", patients_path, class: "rounded border border-zinc-300 px-4 py-2 text-zinc-700" %>
+  </div>
+</section>

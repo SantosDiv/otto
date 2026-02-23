@@ -1,0 +1,23 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  psychologist: one
+  name: Paciente One
+  email: paciente.one@example.com
+  cpf: "12345678901"
+  phone: "11999990001"
+  consent_given: true
+  consent_given_at: <%= 2.days.ago %>
+  session_price_cents: 15000
+  notes: Notas do paciente one
+
+two:
+  psychologist: two
+  name: Paciente Two
+  email: paciente.two@example.com
+  cpf: "10987654321"
+  phone: "11999990002"
+  consent_given: true
+  consent_given_at: <%= 1.day.ago %>
+  session_price_cents: 18000
+  notes: Notas do paciente two

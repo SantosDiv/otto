@@ -1,0 +1,19 @@
+example_id                                                       | status | run_time        |
+---------------------------------------------------------------- | ------ | --------------- |
+./spec/models/patient_spec.rb[1:1:1]                             | passed | 0.02295 seconds |
+./spec/models/patient_spec.rb[1:2:1]                             | passed | 0.01604 seconds |
+./spec/models/patient_spec.rb[1:2:2]                             | passed | 0.00971 seconds |
+./spec/models/therapy_session_spec.rb[1:1]                       | passed | 0.01299 seconds |
+./spec/services/billing_service_spec.rb[1:1]                     | passed | 0.01127 seconds |
+./spec/services/billing_service_spec.rb[1:2]                     | passed | 0.02261 seconds |
+./spec/services/google_calendar_sync_service_spec.rb[1:1]        | passed | 0.05759 seconds |
+./spec/services/google_calendar_sync_service_spec.rb[1:2]        | passed | 0.00968 seconds |
+./spec/services/llm_circuit_breaker_spec.rb[1:1]                 | passed | 0.00215 seconds |
+./spec/services/llm_circuit_breaker_spec.rb[1:2]                 | passed | 1.1 seconds     |
+./spec/services/llm_client_spec.rb[1:1]                          | passed | 0.00201 seconds |
+./spec/services/llm_client_spec.rb[1:2]                          | passed | 0.00321 seconds |
+./spec/services/patients_erase_data_service_spec.rb[1:1]         | passed | 0.02533 seconds |
+./spec/services/pdf_receipt_generator_spec.rb[1:1]               | passed | 0.159 seconds   |
+./spec/services/performance_request_latency_metrics_spec.rb[1:1] | passed | 0.01846 seconds |
+./spec/services/schedule_session_service_spec.rb[1:1]            | passed | 0.01171 seconds |
+./spec/services/schedule_session_service_spec.rb[1:2]            | passed | 0.01261 seconds |

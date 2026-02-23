@@ -1,0 +1,54 @@
+<%= form_with model: patient, class: "space-y-4" do |form| %>
+  <% if patient.errors.any? %>
+    <div class="rounded border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+      <p class="font-semibold">Não foi possível salvar este paciente.</p>
+      <ul class="mt-2 list-disc pl-5">
+        <% patient.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :name, "Nome", class: "mb-1 block text-sm font-medium text-zinc-700" %>
+    <%= form.text_field :name, class: "w-full rounded border border-zinc-300 px-3 py-2" %>
+  </div>
+
+  <div class="grid gap-4 md:grid-cols-2">
+    <div>
+      <%= form.label :email, "E-mail", class: "mb-1 block text-sm font-medium text-zinc-700" %>
+      <%= form.email_field :email, class: "w-full rounded border border-zinc-300 px-3 py-2" %>
+    </div>
+
+    <div>
+      <%= form.label :phone, "Telefone", class: "mb-1 block text-sm font-medium text-zinc-700" %>
+      <%= form.telephone_field :phone, class: "w-full rounded border border-zinc-300 px-3 py-2" %>
+    </div>
+  </div>
+
+  <div>
+    <%= form.label :cpf, "CPF", class: "mb-1 block text-sm font-medium text-zinc-700" %>
+    <%= form.text_field :cpf, class: "w-full rounded border border-zinc-300 px-3 py-2" %>
+  </div>
+
+  <div>
+    <%= form.label :session_price_cents, "Valor da sessão (em centavos)", class: "mb-1 block text-sm font-medium text-zinc-700" %>
+    <%= form.number_field :session_price_cents, class: "w-full rounded border border-zinc-300 px-3 py-2" %>
+  </div>
+
+  <div>
+    <%= form.label :notes, "Notas", class: "mb-1 block text-sm font-medium text-zinc-700" %>
+    <%= form.text_area :notes, rows: 5, class: "w-full rounded border border-zinc-300 px-3 py-2" %>
+  </div>
+
+  <div class="flex items-start gap-2 rounded border border-zinc-200 bg-zinc-50 px-3 py-2">
+    <%= form.check_box :consent_given, class: "mt-1 h-4 w-4 rounded border-zinc-300 text-zinc-900" %>
+    <%= form.label :consent_given, "Confirmo o consentimento do paciente para tratamento de dados pessoais (LGPD)", class: "text-sm text-zinc-700" %>
+  </div>
+
+  <div class="flex items-center gap-3">
+    <%= form.submit class: "rounded bg-zinc-900 px-4 py-2 text-white" %>
+    <%= link_to "Cancelar", patients_path, class: "rounded border border-zinc-300 px-4 py-2 text-zinc-700" %>
+  </div>
+<% end %>

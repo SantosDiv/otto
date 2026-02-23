@@ -1,0 +1,4 @@
+<article id="<%= id %>" class="rounded border px-3 py-2 <%= role.to_s == "user" ? "border-zinc-300 bg-zinc-50" : "border-emerald-200 bg-emerald-50" %>">
+  <p class="text-xs font-medium uppercase tracking-wide text-zinc-500"><%= role.to_s == "user" ? "Você" : "Otto AI" %></p>
+  <p class="mt-1 whitespace-pre-wrap text-sm text-zinc-800"><%= content %></p>
+</article>

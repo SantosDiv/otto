@@ -1,0 +1,11 @@
+linters:
+  FinalNewline:
+    enabled: true
+  SpaceAroundErbTag:
+    enabled: true
+  NoJavascriptTagHelper:
+    enabled: false
+  RequireInputAutocomplete:
+    enabled: false
+  SelfClosingTag:
+    enabled: false

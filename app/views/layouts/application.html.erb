@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Otto" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Otto">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <header class="border-b border-zinc-200 bg-white">
+      <div class="container mx-auto flex items-center justify-between px-5 py-4">
+        <%= link_to "Otto", root_path, class: "text-xl font-semibold text-zinc-900" %>
+
+        <nav class="flex items-center gap-3 text-sm">
+          <% if psychologist_signed_in? %>
+            <span class="text-zinc-600"><%= current_psychologist.email %></span>
+            <%= link_to "Dashboard", dashboard_path, class: "text-zinc-700 hover:text-zinc-900" %>
+            <%= button_to "Sair", destroy_psychologist_session_path, method: :delete, class: "rounded bg-zinc-900 px-3 py-1.5 text-white" %>
+          <% else %>
+            <%= link_to "Entrar", new_psychologist_session_path, class: "text-zinc-700 hover:text-zinc-900" %>
+            <%= link_to "Criar conta", new_psychologist_registration_path, class: "rounded bg-zinc-900 px-3 py-1.5 text-white" %>
+          <% end %>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container mx-auto px-5 py-8">
+      <% if notice.present? %>
+        <p class="mb-4 rounded border border-emerald-200 bg-emerald-50 px-4 py-2 text-emerald-800"><%= notice %></p>
+      <% end %>
+
+      <% if alert.present? %>
+        <p class="mb-4 rounded border border-red-200 bg-red-50 px-4 py-2 text-red-700"><%= alert %></p>
+      <% end %>
+
+      <%= yield %>
+    </main>
+
+    <% if psychologist_signed_in? %>
+      <%= render "shared/agent_chat" %>
+    <% end %>
+  </body>
+</html>
