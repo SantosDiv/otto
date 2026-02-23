@@ -48,7 +48,7 @@
   </div>
 
   <div class="flex items-center gap-3">
-    <%= form.submit class: "rounded bg-zinc-900 px-4 py-2 text-white" %>
+    <%= form.submit(patient.persisted? ? t("patients.form.submit.update") : t("patients.form.submit.create"), class: "rounded bg-zinc-900 px-4 py-2 text-white") %>
     <%= link_to "Cancelar", patients_path, class: "rounded border border-zinc-300 px-4 py-2 text-zinc-700" %>
   </div>
 <% end %>

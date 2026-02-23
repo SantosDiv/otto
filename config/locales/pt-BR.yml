@@ -1,0 +1,6 @@
+pt-BR:
+  patients:
+    form:
+      submit:
+        create: "Criar paciente"
+        update: "Atualizar paciente"

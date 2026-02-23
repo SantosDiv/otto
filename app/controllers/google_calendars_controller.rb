@@ -4,8 +4,16 @@ class GoogleCalendarsController < ApplicationController
   def connect
     state = SecureRandom.hex(16)
     session[:google_oauth_state] = state
+    authorization_url = oauth_client.authorization_url(state:)
+    authorization_uri = URI.parse(authorization_url)
 
-    redirect_to oauth_client.authorization_url(state:)
+    unless authorization_uri.host == "accounts.google.com"
+      return redirect_to dashboard_path, alert: "Falha ao gerar URL de autenticação do Google Calendar."
+    end
+
+    redirect_to authorization_url, allow_other_host: true
+  rescue URI::InvalidURIError
+    redirect_to dashboard_path, alert: "Falha ao gerar URL de autenticação do Google Calendar."
   end
 
   def callback
