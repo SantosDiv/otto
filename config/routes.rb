@@ -6,6 +6,7 @@ Rails.application.routes.draw do
 
   root "home#index"
   get "dashboard" => "dashboard#index"
+  get "meus-atendimentos" => "google_calendars#show", as: :appointments
   get "metrics/performance" => "performance_metrics#show"
   get "google_calendar/connect" => "google_calendars#connect", as: :connect_google_calendar
   get "google_calendar/callback" => "google_calendars#callback", as: :google_calendar_callback

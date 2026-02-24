@@ -21,12 +21,25 @@ default: &default
 
 
 development:
-  <<: *default
-  database: otto_development
-  username: <%= ENV.fetch("DB_USER", "postgres") %>
-  password: <%= ENV.fetch("DB_PASSWORD", "postgres") %>
-  host: <%= ENV.fetch("DB_HOST", "127.0.0.1") %>
-  port: <%= ENV.fetch("DB_PORT", 5433) %>
+  primary: &primary_development
+    <<: *default
+    database: otto_development
+    username: <%= ENV.fetch("DB_USER", "postgres") %>
+    password: <%= ENV.fetch("DB_PASSWORD", "postgres") %>
+    host: <%= ENV.fetch("DB_HOST", "127.0.0.1") %>
+    port: <%= ENV.fetch("DB_PORT", 5433) %>
+  cache:
+    <<: *primary_development
+    database: otto_development_cache
+    migrations_paths: db/cache_migrate
+  queue:
+    <<: *primary_development
+    database: otto_development_queue
+    migrations_paths: db/queue_migrate
+  cable:
+    <<: *primary_development
+    database: otto_development_cable
+    migrations_paths: db/cable_migrate
 
   # The specified database role being used to connect to PostgreSQL.
   # To create additional roles in PostgreSQL see `$ createuser --help`.

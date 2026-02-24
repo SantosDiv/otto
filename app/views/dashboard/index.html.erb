@@ -1,42 +1,26 @@
-<section class="mx-auto max-w-4xl">
+<section class="w-full px-5 py-8">
   <h1 class="text-3xl font-bold tracking-tight text-zinc-900">Dashboard</h1>
   <p class="mt-2 text-zinc-600">Área autenticada do psicólogo para gestão do Otto (MVP).</p>
 
-  <div class="mt-6">
-    <%= link_to "Gerenciar pacientes", patients_path, class: "rounded bg-zinc-900 px-4 py-2 text-white" %>
-  </div>
-
-  <div class="mt-4 flex flex-wrap items-center gap-2">
-    <% if current_psychologist.google_calendar_connected? %>
-      <%= button_to "Sincronizar Google Calendar", sync_google_calendar_path, method: :post, class: "rounded border border-zinc-300 px-3 py-2 text-zinc-700" %>
-      <%= button_to "Desconectar Google Calendar", disconnect_google_calendar_path, method: :delete, class: "rounded border border-red-300 px-3 py-2 text-red-700" %>
-    <% else %>
-      <%= link_to "Conectar Google Calendar", connect_google_calendar_path, class: "rounded border border-zinc-300 px-3 py-2 text-zinc-700" %>
-    <% end %>
-  </div>
-
-  <div class="mt-8 grid gap-4 md:grid-cols-3">
-    <article class="rounded border border-zinc-200 p-4">
+  <div class="mt-8 grid gap-4 md:grid-cols-4">
+    <article class="rounded-lg bg-white border border-zinc-200 p-4">
       <h2 class="text-sm font-medium text-zinc-500">Agenda de hoje</h2>
       <p class="mt-2 text-2xl font-semibold text-zinc-900">0 sessões</p>
     </article>
 
-    <article class="rounded border border-zinc-200 p-4">
+    <article class="rounded-lg bg-white border border-zinc-200 p-4">
+      <h2 class="text-sm font-medium text-zinc-500">Pacientes ativos</h2>
+      <p class="mt-2 text-2xl font-semibold text-zinc-900">10</p>
+    </article>
+
+    <article class="rounded-lg bg-white border border-zinc-200 p-4">
       <h2 class="text-sm font-medium text-zinc-500">Recebido no mês</h2>
       <p class="mt-2 text-2xl font-semibold text-zinc-900">R$ 0,00</p>
     </article>
 
-    <article class="rounded border border-zinc-200 p-4">
-      <h2 class="text-sm font-medium text-zinc-500">Pendente</h2>
-      <p class="mt-2 text-2xl font-semibold text-zinc-900">R$ 0,00</p>
-    </article>
-
-    <article class="rounded border border-zinc-200 p-4">
-      <h2 class="text-sm font-medium text-zinc-500">P95 páginas</h2>
-      <p class="mt-2 text-2xl font-semibold text-zinc-900"><%= @performance_metrics[:p95_ms] || 0 %> ms</p>
-      <p class="mt-1 text-xs <%= @performance_metrics[:target_met] ? "text-emerald-700" : "text-red-700" %>">
-        Meta 500ms: <%= @performance_metrics[:target_met] ? "atingida" : "não atingida" %> (n=<%= @performance_metrics[:sample_count] %>)
-      </p>
+    <article class="rounded-lg bg-white border border-zinc-200 p-4">
+      <h2 class="text-sm font-medium text-zinc-500">Sessões pendentes</h2>
+      <p class="mt-2 text-2xl font-semibold text-zinc-900">2</p>
     </article>
   </div>
 
