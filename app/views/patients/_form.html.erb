@@ -33,8 +33,8 @@
   </div>
 
   <div>
-    <%= form.label :session_price_cents, "Valor da sessão (em centavos)", class: "mb-1 block text-sm font-medium text-zinc-700" %>
-    <%= form.number_field :session_price_cents, class: "w-full rounded border border-zinc-300 px-3 py-2" %>
+    <%= form.label :session_price, "Valor da sessão (R$)", class: "mb-1 block text-sm font-medium text-zinc-700" %>
+    <%= form.text_field :session_price, value: brl_amount_from_cents(patient.session_price_cents), inputmode: "decimal", placeholder: "150,00", class: "w-full rounded border border-zinc-300 px-3 py-2" %>
   </div>
 
   <div>

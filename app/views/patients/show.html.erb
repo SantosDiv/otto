@@ -15,7 +15,7 @@
     <p><span class="font-semibold text-zinc-800">Data do consentimento:</span> <%= @patient.consent_given_at&.strftime("%d/%m/%Y %H:%M") || "Não informado" %></p>
     <p><span class="font-semibold text-zinc-800">Dados anonimizados:</span> <%= @patient.data_erased_at.present? ? "Sim" : "Não" %></p>
     <p><span class="font-semibold text-zinc-800">CPF:</span> <%= @patient.cpf.presence || "Não informado" %></p>
-    <p><span class="font-semibold text-zinc-800">Valor sessão:</span> <%= @patient.session_price_cents.present? ? number_to_currency(@patient.session_price_cents / 100.0) : "Não definido" %></p>
+    <p><span class="font-semibold text-zinc-800">Valor sessão:</span> <%= brl_currency_from_cents(@patient.session_price_cents, fallback: "Não definido") %></p>
     <p><span class="font-semibold text-zinc-800">Notas:</span></p>
     <p class="whitespace-pre-wrap text-zinc-700"><%= @patient.notes.presence || "Sem notas" %></p>
 

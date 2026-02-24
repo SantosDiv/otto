@@ -1,4 +1,4 @@
-<section class="mx-auto w-full max-w-5xl">
+<section class="w-full px-5 py-8">
   <div class="mb-6 flex items-center justify-between">
     <h1 class="text-3xl font-bold tracking-tight text-zinc-900">Pacientes</h1>
     <%= link_to "Novo paciente", new_patient_path, class: "rounded bg-zinc-900 px-4 py-2 text-white" %>
@@ -20,7 +20,7 @@
             <tr>
               <td class="px-4 py-3 text-sm text-zinc-900"><%= patient.name %></td>
               <td class="px-4 py-3 text-sm text-zinc-600"><%= [patient.email, patient.phone].compact.join(" • ") %></td>
-              <td class="px-4 py-3 text-sm text-zinc-700"><%= patient.session_price_cents.present? ? number_to_currency(patient.session_price_cents / 100.0) : "-" %></td>
+              <td class="px-4 py-3 text-sm text-zinc-700"><%= brl_currency_from_cents(patient.session_price_cents) %></td>
               <td class="px-4 py-3 text-right text-sm">
                 <%= link_to "Ver", patient_path(patient), class: "text-zinc-700 hover:text-zinc-900" %>
               </td>

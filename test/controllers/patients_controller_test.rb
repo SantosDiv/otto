@@ -29,6 +29,43 @@ class PatientsControllerTest < ActionDispatch::IntegrationTest
     assert_response :not_found
   end
 
+  test "creates patient converting session price from BRL to cents" do
+    sign_in psychologists(:one)
+
+    assert_difference("Patient.unscoped.where(psychologist_id: psychologists(:one).id).count", 1) do
+      post patients_path, params: {
+        patient: {
+          name: "Paciente BRL",
+          email: "paciente.brl@example.com",
+          phone: "11988887777",
+          cpf: "12312312312",
+          session_price: "150,75",
+          notes: "Teste",
+          consent_given: "1"
+        }
+      }
+    end
+
+    patient = Patient.unscoped.where(psychologist_id: psychologists(:one).id).order(:created_at).last
+    assert_redirected_to patient_path(patient)
+    assert_equal 15_075, patient.session_price_cents
+  end
+
+  test "updates patient converting session price from BRL to cents" do
+    sign_in psychologists(:one)
+    patient_one = Patient.unscoped.find_by!(name: "Paciente One")
+
+    patch patient_path(patient_one), params: {
+      patient: {
+        session_price: "200,10"
+      }
+    }
+
+    assert_redirected_to patient_path(patient_one)
+    patient_one.reload
+    assert_equal 20_010, patient_one.session_price_cents
+  end
+
   test "anonymizes personal data by lgpd request" do
     sign_in psychologists(:one)
     patient_one = Patient.unscoped.find_by!(name: "Paciente One")

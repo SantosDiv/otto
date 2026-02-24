@@ -56,6 +56,33 @@ class PatientsController < ApplicationController
   end
 
   def patient_params
-    params.require(:patient).permit(:name, :email, :phone, :cpf, :session_price_cents, :notes, :consent_given)
+    permitted = params.require(:patient).permit(:name, :email, :phone, :cpf, :session_price, :session_price_cents, :notes, :consent_given)
+
+    if permitted[:session_price].present?
+      permitted[:session_price_cents] = parse_brl_to_cents(permitted[:session_price])
+    elsif permitted[:session_price_cents].present?
+      permitted[:session_price_cents] = permitted[:session_price_cents].to_i
+    end
+
+    permitted.except(:session_price)
+  end
+
+  def parse_brl_to_cents(value)
+    normalized = value.to_s.strip.gsub(/[^\d,\.]/, "")
+    return nil if normalized.blank?
+
+    if normalized.include?(",") && normalized.include?(".")
+      normalized = if normalized.rindex(",") > normalized.rindex(".")
+        normalized.gsub(".", "").tr(",", ".")
+      else
+        normalized.delete(",")
+      end
+    elsif normalized.include?(",")
+      normalized = normalized.tr(",", ".")
+    end
+
+    (BigDecimal(normalized) * 100).round(0).to_i
+  rescue ArgumentError
+    nil
   end
 end
